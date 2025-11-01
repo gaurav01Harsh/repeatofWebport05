@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Warm Human Connection — Heart-Centered Sales Coach</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --beige: #F6F1EA;
+      --ivory: #FFFDF8;
+      --olive: #708238;
+      --olive-2: #5B6B3A;
+      --amber: #C6862E;
+      --muted: #9A8F7A;
+      --soft-shadow: 0 10px 30px rgba(36, 30, 20, 0.06);
+      --radius: 18px;
+      --max-width: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg, var(--beige), var(--ivory));
+      color: #2b2b2b;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+      padding-bottom: 60px;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: repeating-linear-gradient(transparent, transparent 22px, rgba(0, 0, 0, 0.01) 23px);
+      opacity: 0.6;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand .mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--olive), var(--olive-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: var(--soft-shadow);
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: inherit;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      transition: background 0.3s;
+    }
+    nav a:hover {
+      background: rgba(88, 84, 64, 0.06);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .menu-btn {
+        display: inline-flex;
+        background: none;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 18px;
+      }
+      nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 10px;
+        background: var(--ivory);
+        border-radius: 8px;
+        box-shadow: var(--soft-shadow);
+      }
+      nav.show {
+        display: flex;
+      }
+      nav a {
+        width: 100%;
+        text-align: center;
+        padding: 12px;
+      }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      align-items: center;
+      padding: 40px 0;
+    }
+
+    .hero .title {
+      font-family: 'Dancing Script', sans-serif;
+      font-size: clamp(32px, 6vw, 48px);
+      margin: 0 0 10px;
+      color: var(--olive-2);
+    }
+
+    .hero h2 {
+      font-size: clamp(16px, 2vw, 22px);
+      color: #333;
+      margin: 0 0 15px;
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      text-align: center;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--amber), #d18b3a);
+      color: white;
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: var(--olive-2);
+    }
+
+    .hero-card {
+      background: var(--ivory);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--soft-shadow);
+      text-align: center;
+    }
+    .hero-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .section {
+      margin-top: 40px;
+    }
+
+    .programs, .test-grid, .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .prog, .test, .post {
+      background: var(--ivory);
+      border-radius: 12px;
+      box-shadow: var(--soft-shadow);
+      padding: 16px;
+      transition: transform 0.3s ease;
+    }
+    .prog:hover, .post:hover {
+      transform: translateY(-6px);
+    }
+
+    .test img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid white;
+      margin-bottom: 10px;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      background: linear-gradient(135deg, rgba(255, 250, 245, 0.9), var(--beige));
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: linear-gradient(180deg, #25D366, #128C7E);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      text-decoration: none;
+      font-weight: 600;
+      z-index: 999;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#"><div class="mark">WH</div><h1>Warm Human</h1></a>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1 class="title">Empathy Sells. Connection Converts.</h1>
+        <h2>Helping professionals transform sales through authenticity and emotional intelligence.</h2>
+        <div class="cta">
+          <a href="#contact" class="btn btn-primary">Work With Me</a>
+          <a href="#about" class="btn btn-ghost">Discover My Story</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-photo" style="background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200');"></div>
+      </div>
+    </section>
+
+    <section id="programs" class="section">
+      <h3 style="font-family:'Dancing Script';font-size:28px;color:var(--olive-2)">Programs</h3>
+      <div class="programs">
+        <div class="prog"><h4>Emotional Intelligence Workshops</h4><p>Build awareness and trust through empathy.</p></div>
+        <div class="prog"><h4>Confidence Coaching</h4><p>Develop inner strength and authentic communication.</p></div>
+        <div class="prog"><h4>Mindset Sessions</h4><p>Grow resilience and positivity in high-pressure environments.</p></div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section">
+      <h3 style="font-family:'Dancing Script';font-size:26px;color:var(--olive-2)">Testimonials</h3>
+      <div class="test-grid">
+        <div class="test"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400"><p>“I feel calm and confident in sales conversations now.”</p></div>
+        <div class="test"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400"><p>“Aria’s empathy-based coaching changed my career.”</p></div>
+        <div class="test"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400"><p>“Sales finally feels natural and human.”</p></div>
+      </div>
+    </section>
+
+    <section id="blog" class="section">
+      <h3 style="font-family:'Dancing Script';font-size:26px;color:var(--olive-2)">Stories of Growth & Connection</h3>
+      <div class="blog-grid">
+        <div class="post"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200" style="width:100%;border-radius:8px;"><p>Why curiosity wins every time.</p></div>
+        <div class="post"><img src="https://images.unsplash.com/photo-1508385082359-f5f1b2a5d3b9?q=80&w=1200" style="width:100%;border-radius:8px;"><p>From script to authentic conversation.</p></div>
+        <div class="post"><img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200" style="width:100%;border-radius:8px;"><p>Small routines that build confidence.</p></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact section">
+      <div>
+        <h3 style="font-family:'Dancing Script';font-size:28px;color:var(--olive-2)">Let’s Start Your Growth Journey</h3>
+        <form>
+          <input placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea rows="4" placeholder="Your Message"></textarea>
+          <button class="btn btn-primary" type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>© <span id="year"></span> Aria — Heart-centered Sales Coach</p>
+    </footer>
+  </div>
+
+  <a href="#" class="whatsapp" onclick="openWhatsApp()">💬 Chat</a>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function toggleMenu() {
+      document.querySelector('nav').classList.toggle('show');
+    }
+
+    function openWhatsApp() {
+      const phone = '+1234567890';
+      const msg = encodeURIComponent('Hi! I’d like to learn more about your coaching.');
+      window.open(`https://wa.me/${phone.replace(/\D/g,'')}?text=${msg}`, '_blank');
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal, .section').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
